@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رَواج | Rawaj AI - مصنع محتوى وإعلانات المتاجر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #070B14;
+      color: #F1F5F9;
+      margin: 0;
+      padding-bottom: 40px;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glass-strong {
+      background: rgba(10, 15, 28, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Trial Top Bar -->
+  <div class="bg-gradient-to-l from-amber-500/20 via-yellow-500/10 to-transparent border-b border-amber-500/30 px-4 py-2 flex items-center justify-between text-xs">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+      <span class="text-amber-300 font-medium">التجربة المجانية: <b id="triesLeft" class="text-white">3</b> محاولات متبقية</span>
+    </div>
+    <button onclick="openPricing()" class="bg-amber-500 text-slate-950 font-bold px-3 py-1 rounded-full text-[11px]">ترقية Pro</button>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 glass-strong border-b border-slate-800/80 px-4 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-amber-500/20">ر</div>
+      <div>
+        <h1 class="text-lg font-extrabold tracking-tight text-white leading-none">رَواج <span class="text-amber-400 text-xs font-bold">AI</span></h1>
+        <p class="text-[11px] text-slate-400 mt-0.5">مصنع محتوى وإعلانات سلة وزد</p>
+      </div>
+    </div>
+    <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">السوق السعودي</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-md mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Input Form -->
+    <section class="glass rounded-3xl p-4 space-y-3.5">
+      <div>
+        <h2 class="text-sm font-extrabold text-white">أدخل بيانات المنتج</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">واحصل على وصف، SEO، و3 سكريبتات إعلان في ثوانٍ</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">اسم المنتج *</label>
+          <input id="prodName" type="text" placeholder="مثال: مبخرة إلكترونية محمولة" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">الفئة</label>
+            <select id="prodCat" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="عطور وبخور">عطور وبخور</option>
+              <option value="إلكترونيات وإكسسوارات">إلكترونيات وإكسسوارات</option>
+              <option value="عناية وتجميل">عناية وتجميل</option>
+              <option value="أزياء وعبايات">أزياء وعبايات</option>
+              <option value="أدوات منزلية">أدوات منزلية</option>
+              <option value="منتج عام">منتج عام</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">نبرة الكتابة</label>
+            <select id="prodTone" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="saudi">لهجة سعودية بيضاء</option>
+              <option value="formal">فصحى تسويقية فخمة</option>
+              <option value="tiktok">شبابي سريع (تيك توك)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">أهم ميزة أو عرض/سعر</label>
+          <input id="prodFeat" type="text" placeholder="مثال: شحن سريع، ضمان سنة، خصم 20%" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+      </div>
+
+      <button id="genBtn" onclick="generateContent()" class="w-full bg-gradient-to-l from-amber-500 to-yellow-400 text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg shadow-amber-500/20 active:scale-[0.99] transition">
+        ولّد المحتوى والإعلانات الآن ⚡
+      </button>
+    </section>
+
+    <!-- Results Container -->
+    <section id="resultsArea" class="hidden space-y-4">
+
+      <!-- Card 1: Product Description -->
+      <div class="glass rounded-2xl p-4 space-y-2.5 border border-amber-500/25">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-amber-400">1. وصف المنتج (سلة / زد)</h3>
+          <button onclick="copyText('outDesc', this)" class="text-[11px] bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ</button>
+        </div>
+        <div id="outDesc" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
+      </div>
+
+      <!-- Card 2: SEO Pack -->
+      <div class="glass rounded-2xl p-4 space-y-2.5 border border-sky-500/25">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-sky-400">2. حزمة الـ SEO (قوقل)</h3>
+          <button onclick="copyText('outSeo', this)" class="text-[11px] bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ</button>
+        </div>
+        <div id="outSeo" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
+      </div>
+
+      <!-- Card 3: Snap / TikTok Scripts -->
+      <div class="glass rounded-2xl p-4 space-y-2.5 border border-emerald-500/25">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-emerald-400">3. سكريبتات سناب وتيك توك (3 أفكار)</h3>
+          <button onclick="copyText('outScripts', this)" class="text-[11px] bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ الكل</button>
+        </div>
+        <div id="outScripts" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
+      </div>
+
+      <!-- Card 4: WhatsApp / Story -->
+      <div class="glass rounded-2xl p-4 space-y-2.5 border border-purple-500/25">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-purple-300">4. رسالة واتساب / ستوري إنستغرام</h3>
+          <button onclick="copyText('outMsg', this)" class="text-[11px] bg-slate-800 hover:bg-purple-500 hover:text-white text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ</button>
+        </div>
+        <div id="outMsg" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Pricing Modal -->
+  <div id="pricingModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-strong w-full max-w-sm rounded-3xl p-5 border border-amber-500/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">باقات <span class="text-amber-400">رَواج Pro</span></h3>
+          <p class="text-[11px] text-slate-400">ولّد محتوى وإعلانات بلا حدود لمتجرك</p>
+        </div>
+        <button onclick="closePricing()" class="text-slate-400 hover:text-white text-xl">✕</button>
+      </div>
+      <div class="space-y-2.5">
+        <div class="glass rounded-2xl p-3.5 border border-slate-700 flex items-center justify-between">
+          <div>
+            <h4 class="text-sm font-bold text-white">باقة التاجر الشهرية</h4>
+            <p class="text-[11px] text-slate-400">توليد غير محدود + SEO + سكريبتات</p>
+          </div>
+          <button onclick="activatePro()" class="bg-amber-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs">59 ر.س</button>
+        </div>
+        <div class="bg-gradient-to-l from-amber-500/20 to-slate-900 rounded-2xl p-3.5 border border-amber-500 flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full">الأكثر توفيراً</span>
+            <h4 class="text-sm font-extrabold text-white mt-1">الباقة السنوية</h4>
+            <p class="text-[11px] text-amber-200/80">توفير أكثر من 30% شهرياً</p>
+          </div>
+          <button onclick="activatePro()" class="bg-amber-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs">499 ر.س</button>
+        </div>
+      </div>
+      <p class="text-[10px] text-center text-slate-500">* نموذج تجريبي — يتم لاحقاً ربط بوابة الدفع (Moyasar / Tap / Apple Pay).</p>
+    </div>
+  </div>
+
+  <script>
+    let tries = parseInt(localStorage.getItem('rawaj_tries') ?? '3', 10);
+    let isPro = localStorage.getItem('rawaj_pro') === '1';
+
+    function updateTriesUI() {
+      document.getElementById('triesLeft').textContent = isPro ? '∞ (Pro)' : tries;
+    }
+
+    function openPricing() { document.getElementById('pricingModal').classList.remove('hidden'); }
+    function closePricing() { document.getElementById('pricingModal').classList.add('hidden'); }
+    function activatePro() {
+      isPro = true;
+      localStorage.setItem('rawaj_pro', '1');
+      updateTriesUI();
+      closePricing();
+      alert('تم تفعيل باقة رَواج Pro بنجاح! (معاينة تجريبية)');
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'تم النسخ ✅';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    }
+
+    function generateContent() {
+      const name = (document.getElementById('prodName').value || '').trim();
+      const cat = document.getElementById('prodCat').value;
+      const tone = document.getElementById('prodTone').value;
+      const feat = (document.getElementById('prodFeat').value || '').trim() || 'جودة عالية وتوصيل سريع لجميع مناطق المملكة';
+
+      if (!name) {
+        alert('اكتب اسم المنتج أولاً.');
+        return;
+      }
+
+      if (!isPro && tries <= 0) {
+        openPricing();
+        return;
+      }
+
+      const btn = document.getElementById('genBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري صياغة المحتوى والإعلانات...';
+
+      setTimeout(() => {
+        if (!isPro) {
+          tries -= 1;
+          localStorage.setItem('rawaj_tries', tries);
+          updateTriesUI();
+        }
+
+        let desc = '';
+        let scripts = '';
+        let msg = '';
+
+        if (tone === 'saudi') {
+          desc = `✨ ${name} — خيارك الأول في عالم ${cat}!\n\nلو تدور على منتج عملي يبيض الوجه ويعيش معك، "${name}" مصمم عشان يريحك ويعطيك تجربة ما تتفوت.\n\nليش تختار ${name}؟\n• ${feat}.\n• جودة مضمونة وتغليف مرتب يوصلك لباب بيتك.\n• مناسب للاستخدام اليومي أو كهدية أنيقة.\n\nلا تفوت الفرصة، اطلبه الحين قبل نفاد الكمية!`;
+          scripts = `🎬 الفكرة 1 (المشكلة والحل):\n[أول 3 ثواني - خطّاف]: تعبت من المنتجات اللي تخذلك؟ شوف الحل!\n[الوسط]: "${name}" يجمع لك الجودة والعملية، والأهم: ${feat}.\n[الخاتمة]: ارفع الشاشة واطلبه الحين قبل يخلص العرض!\n\n🎬 الفكرة 2 (مراجعة سريعة):\n[خطّاف]: أكثر منتج انطلب مننا هالأسبوع في ${cat}!\n[الوسط]: السبب بسيط.. ${name} يفرق معك من أول استخدام، مع ${feat}.\n[الخاتمة]: الرابط في البايو، لحّق عليه.\n\n🎬 الفكرة 3 (استعجال):\n[خطّاف]: باقي كمية محدودة جداً من ${name}!\n[الوسط]: كل اللي جربوه رجعوا يطلبون ثاني، والميزة الأقوى: ${feat}.\n[الخاتمة]: اضغط على الرابط واطلب الآن.`;
+          msg = `🔥 وصلنا أخيراً: ${name}!\n\n${feat} ✨\nالكمية محدودة والطلب عليه عالي هالفترة.\nاطلب الحين من المتجر قبل نفاد الدفعة 👇`;
+        } else if (tone === 'formal') {
+          desc = `${name} — تميّز وأناقة في فئة ${cat}\n\nارتقِ بتجربتك اليومية مع ${name}، المصمم بعناية ليجمع بين الأداء العالي والتصميم العصري.\n\nأبرز المميزات:\n• ${feat}.\n• خامات عالية الجودة تضمن لك استخداماً مستداماً.\n• توصيل سريع وآمن إلى جميع مدن المملكة.\n\nاطلبه الآن واستمتع بتجربة تسوق استثنائية.`;
+          scripts = `🎬 الفكرة 1 (الفخامة والتميّز):\n[خطّاف]: حين تلتقي الجودة بالتصميم المتقن.\n[الوسط]: اكتشف ${name} — ${feat}.\n[الخاتمة]: اطلب الآن عبر متجرنا الإلكتروني.\n\n🎬 الفكرة 2 (عرض القيمة):\n[خطّاف]: خيارك الذكي في عالم ${cat}.\n[الوسط]: صُمم ${name} ليمنحك أفضل نتيجة بكل سهولة.\n[الخاتمة]: تصفح الرابط وأضف المنتج لسلتك اليوم.\n\n🎬 الفكرة 3 (هدية مثالية):\n[خطّاف]: تبحث عن هدية تترك أثراً؟\n[الوسط]: ${name} بتفاصيله المتقنة خيار لا يُخطئ.\n[الخاتمة]: متوفر الآن بكمية محدودة.`;
+          msg = `✨ نقدم لكم ${name}\n\nتصميم متقن ومزايا استثنائية: ${feat}.\nاطلب الآن عبر متجرنا الإلكتروني 👇`;
+        } else {
+          desc = `🚀 ${name} اللي الكل يتكلم عنه!\n\nمو أي منتج.. هذا الترند الجديد في ${cat} 🔥\n• ${feat}.\n• سريع، عملي، ونتيجته تبين معك من أول لحظة.\n\nلا تخليه يفوتك، أضفه للسلة الحين!`;
+          scripts = `🎬 الفكرة 1 (تيك توك ترند):\n[خطّاف]: مستحيل ما جربت ${name} للحين! 😱\n[الوسط]: شوف كيف يسهل عليك الدنيا.. وفوقها ${feat}!\n[الخاتمة]: الرابط بالبايو، لا تقول ما قلت لك.\n\n🎬 الفكرة 2 (مقارنة سريعة):\n[خطّاف]: قبل وبعد ما تستخدم ${name}!\n[الوسط]: فرق السماء عن الأرض، خصوصاً مع ${feat}.\n[الخاتمة]: اطلب حقك الحين قبل يخلص.\n\n🎬 الفكرة 3 (تحدي 5 ثواني):\n[خطّاف]: عطني 5 ثواني وأقنعك ليش تحتاج ${name}!\n[الوسط]: عملي + ${feat} + سعر ما يتكرر.\n[الخاتمة]: يلا عالرابط!`;
+          msg = `⚡ ترند هالأسبوع: ${name}!\n\n${feat} 🔥\nاللي ما يلحق عليه بيفوته الكثير 👇`;
+        }
+
+        const seo = `• عنوان الميتا (Meta Title):\n${name} | أفضل متجر ${cat} في السعودية\n\n• وصف الميتا (Meta Description):\nاطلب الآن ${name} بأفضل سعر في السعودية. ${feat}. شحن سريع ودفع آمن عبر متجرنا.\n\n• كلمات مفتاحية مقترحة:\n${name}، شراء ${name}، ${cat} السعودية، أفضل ${name}، متجر ${cat}`;
+
+        document.getElementById('outDesc').textContent = desc;
+        document.getElementById('outSeo').textContent = seo;
+        document.getElementById('outScripts').textContent = scripts;
+        document.getElementById('outMsg').textContent = msg;
+        document.getElementById('resultsArea').classList.remove('hidden');
+
+        btn.disabled = false;
+        btn.textContent = 'ولّد المحتوى والإعلانات الآن ⚡';
+        document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 650);
+    }
+
+    updateTriesUI();
+  </script>
+</body>
+</html>
