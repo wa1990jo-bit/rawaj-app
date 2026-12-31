@@ -433,6 +433,24 @@
       reader.readAsDataURL(file);
     });
 
+    function wrapText(text, maxWidth, font) {
+      ctx.font = font;
+      const words = text.split(' ');
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
     function drawFrame(progress) {
       const w = canvas.width;
       const h = canvas.height;
@@ -444,51 +462,74 @@
       ctx.fillRect(0, 0, w, h);
 
       if (uploadedImg) {
-        const scale = 1 + progress * 0.14;
         const imgRatio = uploadedImg.width / uploadedImg.height;
         const canvasRatio = w / h;
-        let drawW, drawH;
+
+        let bgW, bgH;
         if (imgRatio > canvasRatio) {
-          drawH = h * scale;
-          drawW = drawH * imgRatio;
+          bgH = h;
+          bgW = bgH * imgRatio;
         } else {
-          drawW = w * scale;
-          drawH = drawW / imgRatio;
+          bgW = w;
+          bgH = bgW / imgRatio;
         }
-        ctx.drawImage(uploadedImg, (w - drawW) / 2, (h - drawH) / 2, drawW, drawH);
+        ctx.save();
+        ctx.filter = 'blur(22px) brightness(0.45)';
+        ctx.drawImage(uploadedImg, (w - bgW) / 2, (h - bgH) / 2, bgW, bgH);
+        ctx.restore();
+
+        const scale = 1 + progress * 0.05;
+        let fitW, fitH;
+        if (imgRatio > canvasRatio) {
+          fitW = w * 0.94 * scale;
+          fitH = fitW / imgRatio;
+        } else {
+          fitH = h * 0.68 * scale;
+          fitW = fitH * imgRatio;
+        }
+        ctx.drawImage(uploadedImg, (w - fitW) / 2, (h * 0.40) - (fitH / 2), fitW, fitH);
       }
 
-      const overlay = ctx.createLinearGradient(0, 0, 0, h);
-      overlay.addColorStop(0, 'rgba(11,17,32,0.72)');
-      overlay.addColorStop(0.45, 'rgba(11,17,32,0.18)');
-      overlay.addColorStop(1, 'rgba(11,17,32,0.88)');
+      const overlay = ctx.createLinearGradient(0, h * 0.55, 0, h);
+      overlay.addColorStop(0, 'rgba(11,17,32,0)');
+      overlay.addColorStop(0.55, 'rgba(11,17,32,0.82)');
+      overlay.addColorStop(1, 'rgba(11,17,32,0.96)');
       ctx.fillStyle = overlay;
       ctx.fillRect(0, 0, w, h);
 
+      ctx.textAlign = 'center';
+
       ctx.fillStyle = 'rgba(250, 204, 21, 0.95)';
       ctx.font = 'bold 28px Tajawal, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('عرض خاص ✨', w / 2, 110);
+      ctx.fillText('عرض خاص ✨', w / 2, 72);
 
+      const headLines = wrapText(headline, w - 80, 'bold 42px Tajawal, sans-serif').slice(0, 2);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 52px Tajawal, sans-serif';
-      ctx.fillText(headline.slice(0, 26), w / 2, h - 290);
+      ctx.font = 'bold 42px Tajawal, sans-serif';
+      headLines.forEach((ln, i) => {
+        ctx.fillText(ln, w / 2, h - 320 + i * 52);
+      });
 
       if (progress > 0.18) {
+        const subLines = wrapText(subtext, w - 80, 'bold 30px Tajawal, sans-serif').slice(0, 2);
         ctx.fillStyle = '#fde047';
-        ctx.font = 'bold 34px Tajawal, sans-serif';
-        ctx.fillText(subtext.slice(0, 34), w / 2, h - 220);
+        ctx.font = 'bold 30px Tajawal, sans-serif';
+        subLines.forEach((ln, i) => {
+          ctx.fillText(ln, w / 2, h - 205 + i * 40);
+        });
       }
 
       if (progress > 0.5) {
+        ctx.font = 'bold 30px Tajawal, sans-serif';
+        const ctaText = cta.slice(0, 38);
+        const btnW = Math.min(w - 70, Math.max(360, ctx.measureText(ctaText).width + 70));
         ctx.fillStyle = '#facc15';
         ctx.beginPath();
-        ctx.roundRect(w / 2 - 220, h - 165, 440, 82, 40);
+        ctx.roundRect((w - btnW) / 2, h - 135, btnW, 76, 38);
         ctx.fill();
 
         ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 34px Tajawal, sans-serif';
-        ctx.fillText(cta.slice(0, 24), w / 2, h - 112);
+        ctx.fillText(ctaText, w / 2, h - 86);
       }
     }
 
