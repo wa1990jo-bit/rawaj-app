@@ -50,7 +50,7 @@
           <h1 class="text-xl font-black tracking-tight flex items-center gap-1.5">
             رَواج <span class="text-amber-400 text-sm font-extrabold">AI</span>
           </h1>
-          <p class="text-xs text-slate-400">مصنع محتوى وإعلانات وفيديو سلة وزد</p>
+          <p class="text-xs text-slate-400">مصنع محتوى وإعلانات وشخصيات سلة وزد</p>
         </div>
       </div>
       <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 font-bold">
@@ -58,13 +58,16 @@
       </span>
     </div>
 
-    <!-- تبويبات التنقل -->
-    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-900 border border-slate-800">
-      <button id="tabTextBtn" onclick="switchTab('text')" class="py-2.5 rounded-xl text-sm font-bold transition gold-gradient text-slate-950">
-        ✍️ مولّد النصوص
+    <!-- تبويبات التنقل (3 أقسام) -->
+    <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-900 border border-slate-800">
+      <button id="tabTextBtn" onclick="switchTab('text')" class="py-2.5 px-1 rounded-xl text-xs font-bold transition gold-gradient text-slate-950">
+        ✍️ النصوص
       </button>
-      <button id="tabVideoBtn" onclick="switchTab('video')" class="py-2.5 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800">
-        🎬 صانع الفيديو (9:16)
+      <button id="tabVideoBtn" onclick="switchTab('video')" class="py-2.5 px-1 rounded-xl text-xs font-bold transition text-slate-300 hover:bg-slate-800">
+        🎬 الفيديو
+      </button>
+      <button id="tabUgcBtn" onclick="switchTab('ugc')" class="py-2.5 px-1 rounded-xl text-xs font-bold transition text-slate-300 hover:bg-slate-800">
+        🧑‍💼 الشخصيات
       </button>
     </div>
 
@@ -73,7 +76,7 @@
       <div class="card-bg rounded-3xl p-5 space-y-4 shadow-xl">
         <div>
           <h2 class="text-lg font-extrabold">أدخل بيانات المنتج</h2>
-          <p class="text-xs text-slate-400 mt-0.5">واحصل على وصف، SEO، و3 سكريبتات إعلان في ثوانٍ</p>
+          <p class="text-xs text-slate-400 mt-0.5">واحصل على وصف، SEO، وسكريبت إعلان في ثوانٍ</p>
         </div>
 
         <div class="space-y-3">
@@ -138,11 +141,12 @@
         </div>
 
         <div class="card-bg rounded-2xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-amber-400 text-sm">3. سكريبت إعلان سناب / تيك توك (10 ثوانٍ)</h3>
-            <div class="flex gap-2">
-              <button onclick="sendToVideo()" class="text-xs px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">حوّله لفيديو 🎬</button>
-              <button onclick="copyEl('resScripts')" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">نسخ</button>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="font-bold text-amber-400 text-sm">3. سكريبت إعلان (10 ثوانٍ)</h3>
+            <div class="flex gap-1.5">
+              <button onclick="switchTab('video')" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">لفيديو 🎬</button>
+              <button onclick="switchTab('ugc')" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">لشخصية 🧑‍💼</button>
+              <button onclick="copyEl('resScripts')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">نسخ</button>
             </div>
           </div>
           <p id="resScripts" class="text-xs leading-6 text-slate-200 whitespace-pre-line"></p>
@@ -156,7 +160,7 @@
         <div>
           <h2 class="text-lg font-extrabold flex items-center gap-2">
             🎬 صانع الفيديو السريع (9:16)
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">مجاني 100%</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">مجاني</span>
           </h2>
           <p class="text-xs text-slate-400 mt-0.5">ارفع صورة المنتج، وأضف نص الإعلان، وحمّل فيديو جاهز لسناب وتيك توك</p>
         </div>
@@ -198,10 +202,81 @@
           <canvas id="videoCanvas" width="720" height="1280"
             class="w-full max-w-[260px] rounded-2xl border border-slate-700 shadow-2xl bg-slate-950"></canvas>
 
-          <a id="downloadVideoLink" download="rawaj-ad-video.webm"
+          <a id="downloadVideoLink" download="rawaj-ad-video.mp4"
             class="hidden w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm py-3 rounded-2xl shadow-lg">
             ⬇️ تحميل الفيديو على الجوال
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: مولّد الشخصيات والـ UGC -->
+    <section id="ugcSection" class="hidden space-y-4">
+      <div class="card-bg rounded-3xl p-5 space-y-4 shadow-xl">
+        <div>
+          <h2 class="text-lg font-extrabold flex items-center gap-2">
+            🧑‍💼 مولّد الشخصيات (UGC)
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">أوامر جاهزة</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">يصمّم لك وصف شخصية سعودية + المشهد + السكريبت، جاهز للنسخ في أدوات الفيديو AI</p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المنتج *</label>
+            <input id="ugcProduct" type="text" placeholder="مثال: عطر عود فاخر"
+              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نوع الشخصية</label>
+              <select id="ugcPersona" class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                <option value="Young Saudi man in a crisp white thobe and shemagh, friendly confident smile">شاب سعودي (ثوب وشماغ)</option>
+                <option value="Young Saudi woman in a stylish modern abaya, warm authentic smile">شابة سعودية (عباية عصرية)</option>
+                <option value="Saudi lifestyle reviewer in smart casual attire">مراجع منتجات (كاجوال)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">المكان / المشهد</label>
+              <select id="ugcSetting" class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                <option value="modern luxury living room in Riyadh with soft warm lighting">غرفة معيشة فخمة</option>
+                <option value="minimalist sunlit coffee corner table">ركن قهوة عصري</option>
+                <option value="clean commercial studio with soft golden backlight">استوديو تصوير إعلاني</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="generateUgc()"
+            class="w-full gold-gradient text-slate-950 font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-amber-500/20 active:scale-[0.99] transition">
+            جهّز حزمة الشخصية والإعلان ✨
+          </button>
+        </div>
+      </div>
+
+      <div id="ugcResults" class="hidden space-y-4">
+        <div class="card-bg rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-amber-400 text-sm">1. أمر توليد صورة الشخصية والمنتج (English Prompt)</h3>
+            <button onclick="copyEl('ugcPromptOut')" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">نسخ</button>
+          </div>
+          <p id="ugcPromptOut" dir="ltr" class="text-xs leading-6 text-slate-200 bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-left"></p>
+        </div>
+
+        <div class="card-bg rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-amber-400 text-sm">2. سكريبت كلام الشخصية (لـ HeyGen / ElevenLabs)</h3>
+            <button onclick="copyEl('ugcScriptOut')" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">نسخ</button>
+          </div>
+          <p id="ugcScriptOut" class="text-xs leading-6 text-slate-200 whitespace-pre-line"></p>
+        </div>
+
+        <div class="card-bg rounded-2xl p-4 space-y-2 border border-emerald-500/25">
+          <h3 class="font-bold text-emerald-400 text-xs">خطوات سريعة لإنتاج الفيديو:</h3>
+          <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-5">
+            <li>انسخ <strong>الأمر الأول</strong> والصقه في أي مولّد صور AI لإنشاء صورة الشخصية وهي تحمل المنتج.</li>
+            <li>انسخ <strong>السكريبت الثاني</strong> والصقه في <strong>HeyGen</strong> أو <strong>Kling</strong> أو <strong>CapCut</strong> لتحريك الشخصية والصوت.</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -218,11 +293,11 @@
       <div class="space-y-3 text-xs">
         <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700">
           <div class="font-bold text-sm text-white">باقة البداية — 59 ر.س / شهرياً</div>
-          <p class="text-slate-400 mt-1">نصوص ووصف وSEO بلا حدود + صانع الفيديو السريع (صورة + حركة + نص).</p>
+          <p class="text-slate-400 mt-1">نصوص ووصف وSEO بلا حدود + صانع الفيديو السريع + مولّد أوامر الشخصيات.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/50">
           <div class="font-bold text-sm text-amber-300">باقة الفيديو Pro — 149 ر.س / شهرياً</div>
-          <p class="text-slate-300 mt-1">كل ما سبق + 10 فيديوهات إعلانية بالذكاء الاصطناعي (قريباً).</p>
+          <p class="text-slate-300 mt-1">كل ما سبق + 10 فيديوهات إعلانية بشخصيات متكلمة بالذكاء الاصطناعي (قريباً).</p>
         </div>
       </div>
       <button onclick="closeProModal()" class="w-full gold-gradient text-slate-950 font-extrabold text-sm py-2.5 rounded-xl">
@@ -237,7 +312,6 @@
     const canvas = document.getElementById('videoCanvas');
     const ctx = canvas.getContext('2d');
 
-    // رسم شاشة افتراضية أنيقة
     function drawDefaultPoster() {
       const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
       grad.addColorStop(0, '#0f172a');
@@ -257,17 +331,17 @@
     drawDefaultPoster();
 
     function switchTab(tab) {
-      const isText = tab === 'text';
-      document.getElementById('textSection').classList.toggle('hidden', !isText);
-      document.getElementById('videoSection').classList.toggle('hidden', isText);
+      document.getElementById('textSection').classList.toggle('hidden', tab !== 'text');
+      document.getElementById('videoSection').classList.toggle('hidden', tab !== 'video');
+      document.getElementById('ugcSection').classList.toggle('hidden', tab !== 'ugc');
 
-      document.getElementById('tabTextBtn').className = isText
-        ? 'py-2.5 rounded-xl text-sm font-bold transition gold-gradient text-slate-950'
-        : 'py-2.5 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800';
+      const activeClass = 'py-2.5 px-1 rounded-xl text-xs font-bold transition gold-gradient text-slate-950';
+      const idleClass = 'py-2.5 px-1 rounded-xl text-xs font-bold transition text-slate-300 hover:bg-slate-800';
 
-      document.getElementById('tabVideoBtn').className = !isText
-        ? 'py-2.5 rounded-xl text-sm font-bold transition gold-gradient text-slate-950'
-        : 'py-2.5 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800';
+      document.getElementById('tabTextBtn').className = tab === 'text' ? activeClass : idleClass;
+      document.getElementById('tabVideoBtn').className = tab === 'video' ? activeClass : idleClass;
+      document.getElementById('tabUgcBtn').className = tab === 'ugc' ? activeClass : idleClass;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openProModal() {
@@ -323,16 +397,25 @@
 🎬 [المشهد 3 - دعوة الشراء 3 ثوانٍ]:
 "اضغط على الرابط واطلبه الحين قبل يخلص!"`;
 
-      // تجهيز الحقول لقسم الفيديو تلقائياً
       document.getElementById('videoHeadline').value = name;
       document.getElementById('videoSubtext').value = offer;
+      document.getElementById('ugcProduct').value = name;
 
       document.getElementById('resultsBox').classList.remove('hidden');
     }
 
-    function sendToVideo() {
-      switchTab('video');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function generateUgc() {
+      const product = document.getElementById('ugcProduct').value.trim() || document.getElementById('productName').value.trim() || 'featured product';
+      const persona = document.getElementById('ugcPersona').value;
+      const setting = document.getElementById('ugcSetting').value;
+
+      document.getElementById('ugcPromptOut').innerText =
+`Vertical 9:16 candid UGC smartphone video frame of a ${persona}, holding and presenting "${product}" towards the camera, natural hand gesture, seated in a ${setting}, ultra realistic skin texture, sharp product focus, commercial quality, shot on iPhone 15 Pro, no text, no watermark.`;
+
+      document.getElementById('ugcScriptOut').innerText =
+`"يا جماعة صراحة جرّبت ${product} هالأيام وما توقعت النتيجة كذا! الجودة ممتازة وعملي جداً، واللي يحمس أكثر إنهم مسوين عرض وتوصيل سريع لكل المناطق. لا يفوتكم.. اطلبوه من الرابط الحين!"`;
+
+      document.getElementById('ugcResults').classList.remove('hidden');
     }
 
     document.getElementById('videoImageInput').addEventListener('change', (e) => {
@@ -360,7 +443,6 @@
       ctx.fillStyle = '#0b1120';
       ctx.fillRect(0, 0, w, h);
 
-      // رسم الصورة مع حركة زوم ناعمة
       if (uploadedImg) {
         const scale = 1 + progress * 0.14;
         const imgRatio = uploadedImg.width / uploadedImg.height;
@@ -376,7 +458,6 @@
         ctx.drawImage(uploadedImg, (w - drawW) / 2, (h - drawH) / 2, drawW, drawH);
       }
 
-      // تدرج داكن لتحسين وضوح النص
       const overlay = ctx.createLinearGradient(0, 0, 0, h);
       overlay.addColorStop(0, 'rgba(11,17,32,0.72)');
       overlay.addColorStop(0.45, 'rgba(11,17,32,0.18)');
@@ -384,25 +465,21 @@
       ctx.fillStyle = overlay;
       ctx.fillRect(0, 0, w, h);
 
-      // شارة أعلى الفيديو
       ctx.fillStyle = 'rgba(250, 204, 21, 0.95)';
       ctx.font = 'bold 28px Tajawal, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('عرض خاص ✨', w / 2, 110);
 
-      // العنوان الرئيسي
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 52px Tajawal, sans-serif';
       ctx.fillText(headline.slice(0, 26), w / 2, h - 290);
 
-      // الميزة أو العرض
       if (progress > 0.18) {
         ctx.fillStyle = '#fde047';
         ctx.font = 'bold 34px Tajawal, sans-serif';
         ctx.fillText(subtext.slice(0, 34), w / 2, h - 220);
       }
 
-      // زر الدعوة لاتخاذ إجراء في آخر الثواني
       if (progress > 0.5) {
         ctx.fillStyle = '#facc15';
         ctx.beginPath();
@@ -426,7 +503,7 @@
       const downloadLink = document.getElementById('downloadVideoLink');
 
       if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        alert('متصفحك الحالي لا يدعم تصدير الفيديو المباشر. جرّب تحديث المتصفح.');
+        alert('متصفحك الحالي لا يدعم تصدير الفيديو المباشر. جرّب تحديث Safari أو فتح الموقع في Chrome.');
         return;
       }
 
@@ -437,9 +514,17 @@
       status.innerText = 'جاري صناعة الفيديو... انتظر 8 ثوانٍ ⏳';
 
       const stream = canvas.captureStream(30);
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-        ? 'video/webm;codecs=vp9'
-        : 'video/webm';
+      let mimeType = 'video/mp4';
+      let ext = 'mp4';
+      if (!MediaRecorder.isTypeSupported('video/mp4')) {
+        if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+          mimeType = 'video/webm;codecs=vp9';
+        } else {
+          mimeType = 'video/webm';
+        }
+        ext = 'webm';
+      }
+
       const recorder = new MediaRecorder(stream, { mimeType });
       const chunks = [];
 
@@ -448,9 +533,10 @@
       };
 
       recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
+        const blob = new Blob(chunks, { type: mimeType });
         const url = URL.createObjectURL(blob);
         downloadLink.href = url;
+        downloadLink.download = `rawaj-ad-video.${ext}`;
         downloadLink.classList.remove('hidden');
         status.innerText = 'تم تجهيز الفيديو بنجاح! اضغط تحميل بالأسفل ✅';
         btn.disabled = false;
