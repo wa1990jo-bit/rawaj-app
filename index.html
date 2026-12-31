@@ -2,267 +2,477 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>رَواج | Rawaj AI - مصنع محتوى وإعلانات المتاجر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رَواج AI | مصنع محتوى وإعلانات سلة وزد</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Tajawal', sans-serif;
-      background-color: #070B14;
-      color: #F1F5F9;
-      margin: 0;
-      padding-bottom: 40px;
-      overflow-x: hidden;
+      background-color: #0b1120;
+      color: #f8fafc;
     }
-    .glass {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #eab308 50%, #facc15 100%);
     }
-    .glass-strong {
-      background: rgba(10, 15, 28, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .card-bg {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(12px);
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen pb-14">
 
-  <!-- Trial Top Bar -->
-  <div class="bg-gradient-to-l from-amber-500/20 via-yellow-500/10 to-transparent border-b border-amber-500/30 px-4 py-2 flex items-center justify-between text-xs">
-    <div class="flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-      <span class="text-amber-300 font-medium">التجربة المجانية: <b id="triesLeft" class="text-white">3</b> محاولات متبقية</span>
-    </div>
-    <button onclick="openPricing()" class="bg-amber-500 text-slate-950 font-bold px-3 py-1 rounded-full text-[11px]">ترقية Pro</button>
-  </div>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-30 glass-strong border-b border-slate-800/80 px-4 py-3.5 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-amber-500/20">ر</div>
-      <div>
-        <h1 class="text-lg font-extrabold tracking-tight text-white leading-none">رَواج <span class="text-amber-400 text-xs font-bold">AI</span></h1>
-        <p class="text-[11px] text-slate-400 mt-0.5">مصنع محتوى وإعلانات سلة وزد</p>
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-50 bg-[#0b1120]/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xs px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-bold">
+          التجربة المجانية: <span id="triesCount">3</span> محاولات
+        </span>
       </div>
+      <button onclick="openProModal()" class="gold-gradient text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-full shadow-lg shadow-amber-500/20">
+        ترقية Pro
+      </button>
     </div>
-    <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">السوق السعودي</span>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-md mx-auto px-4 pt-5 space-y-5">
+  <main class="max-w-xl mx-auto px-4 pt-5 space-y-5">
 
-    <!-- Input Form -->
-    <section class="glass rounded-3xl p-4 space-y-3.5">
-      <div>
-        <h2 class="text-sm font-extrabold text-white">أدخل بيانات المنتج</h2>
-        <p class="text-[11px] text-slate-400 mt-0.5">واحصل على وصف، SEO، و3 سكريبتات إعلان في ثوانٍ</p>
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">اسم المنتج *</label>
-          <input id="prodName" type="text" placeholder="مثال: مبخرة إلكترونية محمولة" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+    <!-- الشعار والعنوان -->
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl gold-gradient flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-amber-500/25">
+          ر
         </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">الفئة</label>
-            <select id="prodCat" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
-              <option value="عطور وبخور">عطور وبخور</option>
-              <option value="إلكترونيات وإكسسوارات">إلكترونيات وإكسسوارات</option>
-              <option value="عناية وتجميل">عناية وتجميل</option>
-              <option value="أزياء وعبايات">أزياء وعبايات</option>
-              <option value="أدوات منزلية">أدوات منزلية</option>
-              <option value="منتج عام">منتج عام</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">نبرة الكتابة</label>
-            <select id="prodTone" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
-              <option value="saudi">لهجة سعودية بيضاء</option>
-              <option value="formal">فصحى تسويقية فخمة</option>
-              <option value="tiktok">شبابي سريع (تيك توك)</option>
-            </select>
-          </div>
-        </div>
-
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">أهم ميزة أو عرض/سعر</label>
-          <input id="prodFeat" type="text" placeholder="مثال: شحن سريع، ضمان سنة، خصم 20%" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <h1 class="text-xl font-black tracking-tight flex items-center gap-1.5">
+            رَواج <span class="text-amber-400 text-sm font-extrabold">AI</span>
+          </h1>
+          <p class="text-xs text-slate-400">مصنع محتوى وإعلانات وفيديو سلة وزد</p>
         </div>
       </div>
+      <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 font-bold">
+        السوق السعودي
+      </span>
+    </div>
 
-      <button id="genBtn" onclick="generateContent()" class="w-full bg-gradient-to-l from-amber-500 to-yellow-400 text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg shadow-amber-500/20 active:scale-[0.99] transition">
-        ولّد المحتوى والإعلانات الآن ⚡
+    <!-- تبويبات التنقل -->
+    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-900 border border-slate-800">
+      <button id="tabTextBtn" onclick="switchTab('text')" class="py-2.5 rounded-xl text-sm font-bold transition gold-gradient text-slate-950">
+        ✍️ مولّد النصوص
       </button>
+      <button id="tabVideoBtn" onclick="switchTab('video')" class="py-2.5 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+        🎬 صانع الفيديو (9:16)
+      </button>
+    </div>
+
+    <!-- القسم الأول: مولد النصوص -->
+    <section id="textSection" class="space-y-4">
+      <div class="card-bg rounded-3xl p-5 space-y-4 shadow-xl">
+        <div>
+          <h2 class="text-lg font-extrabold">أدخل بيانات المنتج</h2>
+          <p class="text-xs text-slate-400 mt-0.5">واحصل على وصف، SEO، و3 سكريبتات إعلان في ثوانٍ</p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المنتج *</label>
+            <input id="productName" type="text" placeholder="مثال: مبخرة إلكترونية محمولة"
+              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">الفئة</label>
+              <select id="category" class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-amber-400">
+                <option>عطور وبخور</option>
+                <option>إلكترونيات وملحقات</option>
+                <option>أزياء ومجوهرات</option>
+                <option>تجميل وعناية</option>
+                <option>منزل ومطبخ</option>
+                <option>منتج عام</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نبرة الكتابة</label>
+              <select id="tone" class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-amber-400">
+                <option>لهجة سعودية بيضاء</option>
+                <option>فخمة وراقية</option>
+                <option>حماسية وسريعة</option>
+                <option>رسمية ومختصرة</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">أهم ميزة أو عرض/سعر</label>
+            <input id="offer" type="text" placeholder="مثال: شحن سريع، ضمان سنة، خصم 20%"
+              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <button onclick="generateContent()"
+            class="w-full gold-gradient text-slate-950 font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-amber-500/20 active:scale-[0.99] transition">
+            ولّد المحتوى والإعلانات الآن ⚡
+          </button>
+        </div>
+      </div>
+
+      <!-- النتائج -->
+      <div id="resultsBox" class="hidden space-y-4">
+        <div class="card-bg rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-amber-400 text-sm">1. وصف المنتج (لسلة وزد)</h3>
+            <button onclick="copyEl('resDesc')" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">نسخ</button>
+          </div>
+          <p id="resDesc" class="text-xs leading-6 text-slate-200 whitespace-pre-line"></p>
+        </div>
+
+        <div class="card-bg rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-amber-400 text-sm">2. حزمة الـ SEO</h3>
+            <button onclick="copyEl('resSeo')" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">نسخ</button>
+          </div>
+          <p id="resSeo" class="text-xs leading-6 text-slate-200 whitespace-pre-line"></p>
+        </div>
+
+        <div class="card-bg rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-amber-400 text-sm">3. سكريبت إعلان سناب / تيك توك (10 ثوانٍ)</h3>
+            <div class="flex gap-2">
+              <button onclick="sendToVideo()" class="text-xs px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">حوّله لفيديو 🎬</button>
+              <button onclick="copyEl('resScripts')" class="text-xs px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">نسخ</button>
+            </div>
+          </div>
+          <p id="resScripts" class="text-xs leading-6 text-slate-200 whitespace-pre-line"></p>
+        </div>
+      </div>
     </section>
 
-    <!-- Results Container -->
-    <section id="resultsArea" class="hidden space-y-4">
-
-      <!-- Card 1: Product Description -->
-      <div class="glass rounded-2xl p-4 space-y-2.5 border border-amber-500/25">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-amber-400">1. وصف المنتج (سلة / زد)</h3>
-          <button onclick="copyText('outDesc', this)" class="text-[11px] bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ</button>
+    <!-- القسم الثاني: صانع الفيديو السريع -->
+    <section id="videoSection" class="hidden space-y-4">
+      <div class="card-bg rounded-3xl p-5 space-y-4 shadow-xl">
+        <div>
+          <h2 class="text-lg font-extrabold flex items-center gap-2">
+            🎬 صانع الفيديو السريع (9:16)
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">مجاني 100%</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">ارفع صورة المنتج، وأضف نص الإعلان، وحمّل فيديو جاهز لسناب وتيك توك</p>
         </div>
-        <div id="outDesc" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
-      </div>
 
-      <!-- Card 2: SEO Pack -->
-      <div class="glass rounded-2xl p-4 space-y-2.5 border border-sky-500/25">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-sky-400">2. حزمة الـ SEO (قوقل)</h3>
-          <button onclick="copyText('outSeo', this)" class="text-[11px] bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ</button>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">1. اختر صورة المنتج *</label>
+            <input id="videoImageInput" type="file" accept="image/*"
+              class="w-full text-xs text-slate-300 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 bg-slate-950/70 border border-slate-700 rounded-xl p-1.5" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">2. العنوان الرئيسي فوق الفيديو</label>
+            <input id="videoHeadline" type="text" placeholder="مثال: مبخرة إلكترونية فخمة"
+              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">3. العرض أو الميزة</label>
+            <input id="videoSubtext" type="text" placeholder="مثال: خصم 20% + شحن سريع لكل المدن"
+              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">4. دعوة الإجراء (آخر الفيديو)</label>
+            <input id="videoCta" type="text" value="اطلبه الآن من المتجر 👆"
+              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <button id="recordVideoBtn" onclick="createVideo()"
+            class="w-full gold-gradient text-slate-950 font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-amber-500/20 active:scale-[0.99] transition">
+            اصنع الفيديو الآن (8 ثوانٍ) 🎥
+          </button>
+          <p id="videoStatus" class="text-xs text-center text-amber-300 font-bold hidden"></p>
         </div>
-        <div id="outSeo" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
-      </div>
 
-      <!-- Card 3: Snap / TikTok Scripts -->
-      <div class="glass rounded-2xl p-4 space-y-2.5 border border-emerald-500/25">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-emerald-400">3. سكريبتات سناب وتيك توك (3 أفكار)</h3>
-          <button onclick="copyText('outScripts', this)" class="text-[11px] bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ الكل</button>
+        <!-- شاشة المعاينة -->
+        <div class="flex flex-col items-center space-y-3 pt-2">
+          <canvas id="videoCanvas" width="720" height="1280"
+            class="w-full max-w-[260px] rounded-2xl border border-slate-700 shadow-2xl bg-slate-950"></canvas>
+
+          <a id="downloadVideoLink" download="rawaj-ad-video.webm"
+            class="hidden w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm py-3 rounded-2xl shadow-lg">
+            ⬇️ تحميل الفيديو على الجوال
+          </a>
         </div>
-        <div id="outScripts" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
       </div>
-
-      <!-- Card 4: WhatsApp / Story -->
-      <div class="glass rounded-2xl p-4 space-y-2.5 border border-purple-500/25">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-purple-300">4. رسالة واتساب / ستوري إنستغرام</h3>
-          <button onclick="copyText('outMsg', this)" class="text-[11px] bg-slate-800 hover:bg-purple-500 hover:text-white text-slate-200 px-3 py-1 rounded-lg font-bold transition">نسخ</button>
-        </div>
-        <div id="outMsg" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line bg-slate-900/70 p-3 rounded-xl border border-slate-800"></div>
-      </div>
-
     </section>
 
   </main>
 
-  <!-- Pricing Modal -->
-  <div id="pricingModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="glass-strong w-full max-w-sm rounded-3xl p-5 border border-amber-500/40 space-y-4">
+  <!-- نافذة الترقية -->
+  <div id="proModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-bg rounded-3xl p-6 max-w-sm w-full space-y-4 border border-amber-500/30">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-extrabold text-white">باقات <span class="text-amber-400">رَواج Pro</span></h3>
-          <p class="text-[11px] text-slate-400">ولّد محتوى وإعلانات بلا حدود لمتجرك</p>
-        </div>
-        <button onclick="closePricing()" class="text-slate-400 hover:text-white text-xl">✕</button>
+        <h3 class="text-lg font-black text-amber-400">باقات رَواج AI</h3>
+        <button onclick="closeProModal()" class="text-slate-400 text-xl font-bold">&times;</button>
       </div>
-      <div class="space-y-2.5">
-        <div class="glass rounded-2xl p-3.5 border border-slate-700 flex items-center justify-between">
-          <div>
-            <h4 class="text-sm font-bold text-white">باقة التاجر الشهرية</h4>
-            <p class="text-[11px] text-slate-400">توليد غير محدود + SEO + سكريبتات</p>
-          </div>
-          <button onclick="activatePro()" class="bg-amber-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs">59 ر.س</button>
+      <div class="space-y-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700">
+          <div class="font-bold text-sm text-white">باقة البداية — 59 ر.س / شهرياً</div>
+          <p class="text-slate-400 mt-1">نصوص ووصف وSEO بلا حدود + صانع الفيديو السريع (صورة + حركة + نص).</p>
         </div>
-        <div class="bg-gradient-to-l from-amber-500/20 to-slate-900 rounded-2xl p-3.5 border border-amber-500 flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full">الأكثر توفيراً</span>
-            <h4 class="text-sm font-extrabold text-white mt-1">الباقة السنوية</h4>
-            <p class="text-[11px] text-amber-200/80">توفير أكثر من 30% شهرياً</p>
-          </div>
-          <button onclick="activatePro()" class="bg-amber-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl text-xs">499 ر.س</button>
+        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/50">
+          <div class="font-bold text-sm text-amber-300">باقة الفيديو Pro — 149 ر.س / شهرياً</div>
+          <p class="text-slate-300 mt-1">كل ما سبق + 10 فيديوهات إعلانية بالذكاء الاصطناعي (قريباً).</p>
         </div>
       </div>
-      <p class="text-[10px] text-center text-slate-500">* نموذج تجريبي — يتم لاحقاً ربط بوابة الدفع (Moyasar / Tap / Apple Pay).</p>
+      <button onclick="closeProModal()" class="w-full gold-gradient text-slate-950 font-extrabold text-sm py-2.5 rounded-xl">
+        حسناً
+      </button>
     </div>
   </div>
 
   <script>
-    let tries = parseInt(localStorage.getItem('rawaj_tries') ?? '3', 10);
-    let isPro = localStorage.getItem('rawaj_pro') === '1';
+    let tries = 3;
+    let uploadedImg = null;
+    const canvas = document.getElementById('videoCanvas');
+    const ctx = canvas.getContext('2d');
 
-    function updateTriesUI() {
-      document.getElementById('triesLeft').textContent = isPro ? '∞ (Pro)' : tries;
+    // رسم شاشة افتراضية أنيقة
+    function drawDefaultPoster() {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 42px Tajawal, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('رَواج AI', canvas.width / 2, canvas.height / 2 - 20);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '28px Tajawal, sans-serif';
+      ctx.fillText('معاينة الفيديو (9:16)', canvas.width / 2, canvas.height / 2 + 35);
+    }
+    drawDefaultPoster();
+
+    function switchTab(tab) {
+      const isText = tab === 'text';
+      document.getElementById('textSection').classList.toggle('hidden', !isText);
+      document.getElementById('videoSection').classList.toggle('hidden', isText);
+
+      document.getElementById('tabTextBtn').className = isText
+        ? 'py-2.5 rounded-xl text-sm font-bold transition gold-gradient text-slate-950'
+        : 'py-2.5 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800';
+
+      document.getElementById('tabVideoBtn').className = !isText
+        ? 'py-2.5 rounded-xl text-sm font-bold transition gold-gradient text-slate-950'
+        : 'py-2.5 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-800';
     }
 
-    function openPricing() { document.getElementById('pricingModal').classList.remove('hidden'); }
-    function closePricing() { document.getElementById('pricingModal').classList.add('hidden'); }
-    function activatePro() {
-      isPro = true;
-      localStorage.setItem('rawaj_pro', '1');
-      updateTriesUI();
-      closePricing();
-      alert('تم تفعيل باقة رَواج Pro بنجاح! (معاينة تجريبية)');
+    function openProModal() {
+      document.getElementById('proModal').classList.remove('hidden');
+    }
+    function closeProModal() {
+      document.getElementById('proModal').classList.add('hidden');
     }
 
-    function copyText(id, btn) {
-      const text = document.getElementById(id).textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.textContent;
-        btn.textContent = 'تم النسخ ✅';
-        setTimeout(() => { btn.textContent = old; }, 1500);
-      });
+    function copyEl(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => alert('تم النسخ بنجاح ✅'));
     }
 
     function generateContent() {
-      const name = (document.getElementById('prodName').value || '').trim();
-      const cat = document.getElementById('prodCat').value;
-      const tone = document.getElementById('prodTone').value;
-      const feat = (document.getElementById('prodFeat').value || '').trim() || 'جودة عالية وتوصيل سريع لجميع مناطق المملكة';
+      const name = document.getElementById('productName').value.trim();
+      const cat = document.getElementById('category').value;
+      const tone = document.getElementById('tone').value;
+      const offer = document.getElementById('offer').value.trim() || 'شحن سريع وجودة مضمونة';
 
       if (!name) {
-        alert('اكتب اسم المنتج أولاً.');
+        alert('الرجاء كتابة اسم المنتج أولاً');
         return;
       }
 
-      if (!isPro && tries <= 0) {
-        openPricing();
-        return;
+      if (tries > 0) {
+        tries--;
+        document.getElementById('triesCount').innerText = tries;
       }
 
-      const btn = document.getElementById('genBtn');
-      btn.disabled = true;
-      btn.textContent = 'جاري صياغة المحتوى والإعلانات...';
+      document.getElementById('resDesc').innerText =
+`✨ ${name} — خيارك الأذكى في قسم ${cat}!
 
-      setTimeout(() => {
-        if (!isPro) {
-          tries -= 1;
-          localStorage.setItem('rawaj_tries', tries);
-          updateTriesUI();
-        }
+صُمّم ${name} ليمنحك تجربة استثنائية تجمع بين الأناقة والاعتمادية اليومية، بأسلوب (${tone}).
+✅ المميزات:
+• جودة عالية وتصميم عملي يناسب استخدامك اليومي.
+• ${offer}.
+• توصيل سريع لجميع مناطق المملكة.
 
-        let desc = '';
-        let scripts = '';
-        let msg = '';
+اطلبه الآن قبل نفاد الكمية!`;
 
-        if (tone === 'saudi') {
-          desc = `✨ ${name} — خيارك الأول في عالم ${cat}!\n\nلو تدور على منتج عملي يبيض الوجه ويعيش معك، "${name}" مصمم عشان يريحك ويعطيك تجربة ما تتفوت.\n\nليش تختار ${name}؟\n• ${feat}.\n• جودة مضمونة وتغليف مرتب يوصلك لباب بيتك.\n• مناسب للاستخدام اليومي أو كهدية أنيقة.\n\nلا تفوت الفرصة، اطلبه الحين قبل نفاد الكمية!`;
-          scripts = `🎬 الفكرة 1 (المشكلة والحل):\n[أول 3 ثواني - خطّاف]: تعبت من المنتجات اللي تخذلك؟ شوف الحل!\n[الوسط]: "${name}" يجمع لك الجودة والعملية، والأهم: ${feat}.\n[الخاتمة]: ارفع الشاشة واطلبه الحين قبل يخلص العرض!\n\n🎬 الفكرة 2 (مراجعة سريعة):\n[خطّاف]: أكثر منتج انطلب مننا هالأسبوع في ${cat}!\n[الوسط]: السبب بسيط.. ${name} يفرق معك من أول استخدام، مع ${feat}.\n[الخاتمة]: الرابط في البايو، لحّق عليه.\n\n🎬 الفكرة 3 (استعجال):\n[خطّاف]: باقي كمية محدودة جداً من ${name}!\n[الوسط]: كل اللي جربوه رجعوا يطلبون ثاني، والميزة الأقوى: ${feat}.\n[الخاتمة]: اضغط على الرابط واطلب الآن.`;
-          msg = `🔥 وصلنا أخيراً: ${name}!\n\n${feat} ✨\nالكمية محدودة والطلب عليه عالي هالفترة.\nاطلب الحين من المتجر قبل نفاد الدفعة 👇`;
-        } else if (tone === 'formal') {
-          desc = `${name} — تميّز وأناقة في فئة ${cat}\n\nارتقِ بتجربتك اليومية مع ${name}، المصمم بعناية ليجمع بين الأداء العالي والتصميم العصري.\n\nأبرز المميزات:\n• ${feat}.\n• خامات عالية الجودة تضمن لك استخداماً مستداماً.\n• توصيل سريع وآمن إلى جميع مدن المملكة.\n\nاطلبه الآن واستمتع بتجربة تسوق استثنائية.`;
-          scripts = `🎬 الفكرة 1 (الفخامة والتميّز):\n[خطّاف]: حين تلتقي الجودة بالتصميم المتقن.\n[الوسط]: اكتشف ${name} — ${feat}.\n[الخاتمة]: اطلب الآن عبر متجرنا الإلكتروني.\n\n🎬 الفكرة 2 (عرض القيمة):\n[خطّاف]: خيارك الذكي في عالم ${cat}.\n[الوسط]: صُمم ${name} ليمنحك أفضل نتيجة بكل سهولة.\n[الخاتمة]: تصفح الرابط وأضف المنتج لسلتك اليوم.\n\n🎬 الفكرة 3 (هدية مثالية):\n[خطّاف]: تبحث عن هدية تترك أثراً؟\n[الوسط]: ${name} بتفاصيله المتقنة خيار لا يُخطئ.\n[الخاتمة]: متوفر الآن بكمية محدودة.`;
-          msg = `✨ نقدم لكم ${name}\n\nتصميم متقن ومزايا استثنائية: ${feat}.\nاطلب الآن عبر متجرنا الإلكتروني 👇`;
-        } else {
-          desc = `🚀 ${name} اللي الكل يتكلم عنه!\n\nمو أي منتج.. هذا الترند الجديد في ${cat} 🔥\n• ${feat}.\n• سريع، عملي، ونتيجته تبين معك من أول لحظة.\n\nلا تخليه يفوتك، أضفه للسلة الحين!`;
-          scripts = `🎬 الفكرة 1 (تيك توك ترند):\n[خطّاف]: مستحيل ما جربت ${name} للحين! 😱\n[الوسط]: شوف كيف يسهل عليك الدنيا.. وفوقها ${feat}!\n[الخاتمة]: الرابط بالبايو، لا تقول ما قلت لك.\n\n🎬 الفكرة 2 (مقارنة سريعة):\n[خطّاف]: قبل وبعد ما تستخدم ${name}!\n[الوسط]: فرق السماء عن الأرض، خصوصاً مع ${feat}.\n[الخاتمة]: اطلب حقك الحين قبل يخلص.\n\n🎬 الفكرة 3 (تحدي 5 ثواني):\n[خطّاف]: عطني 5 ثواني وأقنعك ليش تحتاج ${name}!\n[الوسط]: عملي + ${feat} + سعر ما يتكرر.\n[الخاتمة]: يلا عالرابط!`;
-          msg = `⚡ ترند هالأسبوع: ${name}!\n\n${feat} 🔥\nاللي ما يلحق عليه بيفوته الكثير 👇`;
-        }
+      document.getElementById('resSeo').innerText =
+`عنوان SEO: ${name} بأفضل سعر في السعودية | ${offer}
+كلمات مفتاحية: ${name}، ${cat}، متجر سلة، عروض اليوم، توصيل سريع السعودية.`;
 
-        const seo = `• عنوان الميتا (Meta Title):\n${name} | أفضل متجر ${cat} في السعودية\n\n• وصف الميتا (Meta Description):\nاطلب الآن ${name} بأفضل سعر في السعودية. ${feat}. شحن سريع ودفع آمن عبر متجرنا.\n\n• كلمات مفتاحية مقترحة:\n${name}، شراء ${name}، ${cat} السعودية، أفضل ${name}، متجر ${cat}`;
+      document.getElementById('resScripts').innerText =
+`🎬 [المشهد 1 - خطاف 3 ثوانٍ]:
+"لو تدور على ${name} يفرق معك صدق.. هذا المقطع لك!"
 
-        document.getElementById('outDesc').textContent = desc;
-        document.getElementById('outSeo').textContent = seo;
-        document.getElementById('outScripts').textContent = scripts;
-        document.getElementById('outMsg').textContent = msg;
-        document.getElementById('resultsArea').classList.remove('hidden');
+🎬 [المشهد 2 - العرض 4 ثوانٍ]:
+"يتميز بجودة عالية و${offer}."
 
-        btn.disabled = false;
-        btn.textContent = 'ولّد المحتوى والإعلانات الآن ⚡';
-        document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 650);
+🎬 [المشهد 3 - دعوة الشراء 3 ثوانٍ]:
+"اضغط على الرابط واطلبه الحين قبل يخلص!"`;
+
+      // تجهيز الحقول لقسم الفيديو تلقائياً
+      document.getElementById('videoHeadline').value = name;
+      document.getElementById('videoSubtext').value = offer;
+
+      document.getElementById('resultsBox').classList.remove('hidden');
     }
 
-    updateTriesUI();
+    function sendToVideo() {
+      switchTab('video');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('videoImageInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImg = img;
+          drawFrame(0);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function drawFrame(progress) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const headline = document.getElementById('videoHeadline').value.trim() || 'منتجك المميز';
+      const subtext = document.getElementById('videoSubtext').value.trim() || 'جودة عالية وتوصيل سريع';
+      const cta = document.getElementById('videoCta').value.trim() || 'اطلبه الآن 👆';
+
+      ctx.fillStyle = '#0b1120';
+      ctx.fillRect(0, 0, w, h);
+
+      // رسم الصورة مع حركة زوم ناعمة
+      if (uploadedImg) {
+        const scale = 1 + progress * 0.14;
+        const imgRatio = uploadedImg.width / uploadedImg.height;
+        const canvasRatio = w / h;
+        let drawW, drawH;
+        if (imgRatio > canvasRatio) {
+          drawH = h * scale;
+          drawW = drawH * imgRatio;
+        } else {
+          drawW = w * scale;
+          drawH = drawW / imgRatio;
+        }
+        ctx.drawImage(uploadedImg, (w - drawW) / 2, (h - drawH) / 2, drawW, drawH);
+      }
+
+      // تدرج داكن لتحسين وضوح النص
+      const overlay = ctx.createLinearGradient(0, 0, 0, h);
+      overlay.addColorStop(0, 'rgba(11,17,32,0.72)');
+      overlay.addColorStop(0.45, 'rgba(11,17,32,0.18)');
+      overlay.addColorStop(1, 'rgba(11,17,32,0.88)');
+      ctx.fillStyle = overlay;
+      ctx.fillRect(0, 0, w, h);
+
+      // شارة أعلى الفيديو
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.95)';
+      ctx.font = 'bold 28px Tajawal, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('عرض خاص ✨', w / 2, 110);
+
+      // العنوان الرئيسي
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 52px Tajawal, sans-serif';
+      ctx.fillText(headline.slice(0, 26), w / 2, h - 290);
+
+      // الميزة أو العرض
+      if (progress > 0.18) {
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 34px Tajawal, sans-serif';
+        ctx.fillText(subtext.slice(0, 34), w / 2, h - 220);
+      }
+
+      // زر الدعوة لاتخاذ إجراء في آخر الثواني
+      if (progress > 0.5) {
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.roundRect(w / 2 - 220, h - 165, 440, 82, 40);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 34px Tajawal, sans-serif';
+        ctx.fillText(cta.slice(0, 24), w / 2, h - 112);
+      }
+    }
+
+    function createVideo() {
+      if (!uploadedImg) {
+        alert('الرجاء اختيار صورة المنتج أولاً');
+        return;
+      }
+
+      const btn = document.getElementById('recordVideoBtn');
+      const status = document.getElementById('videoStatus');
+      const downloadLink = document.getElementById('downloadVideoLink');
+
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        alert('متصفحك الحالي لا يدعم تصدير الفيديو المباشر. جرّب تحديث المتصفح.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      downloadLink.classList.add('hidden');
+      status.classList.remove('hidden');
+      status.innerText = 'جاري صناعة الفيديو... انتظر 8 ثوانٍ ⏳';
+
+      const stream = canvas.captureStream(30);
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType });
+      const chunks = [];
+
+      recorder.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        downloadLink.href = url;
+        downloadLink.classList.remove('hidden');
+        status.innerText = 'تم تجهيز الفيديو بنجاح! اضغط تحميل بالأسفل ✅';
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      };
+
+      recorder.start();
+      const duration = 8000;
+      const start = performance.now();
+
+      function animate(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        drawFrame(progress);
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          recorder.stop();
+        }
+      }
+      requestAnimationFrame(animate);
+    }
   </script>
 </body>
 </html>
